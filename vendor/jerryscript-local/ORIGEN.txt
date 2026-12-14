@@ -1,0 +1,5 @@
+JerryScript 3.0.0, Apache-2.0. Commit 50200152feb724a74a5f64e44d7885151537cfad.
+Objeto ELF32 del laboratorio MiOS 18.12-18.14 aportado por el usuario (GCC, heap 512 KiB, es.next, matematicas internas, sin port Linux).
+El laboratorio modifico los 19 inicializadores de fechas para conservar sus registros de 3 bytes con GCC moderno.
+Codigo fuente y comandos de reconstruccion: directorio local MiOS_JS_Freestanding_n9wqwe87/jerryscript e informe.txt del laboratorio. Fuente original: https://github.com/jerryscript-project/jerryscript/tree/v3.0.0
+No ejecutar scripts web: esta integracion experimental corre en el kernel sin aislamiento.

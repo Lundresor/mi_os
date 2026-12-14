@@ -1,0 +1,667 @@
+[40;97m[2J[H[?25h[40;97m[2J[H[?25h[40;97m==============================================================================
+                     MiOS - SISTEMA OPERATIVO EN WSL LINUX                  
+==============================================================================
+
+                %%%%#                                                                       
+               #%%%%%                                                                       
+               #%% *%%#                                                                     
+              #%% * #%%*                                                                    
+             %%% *##*+%%%                                                                   
+            %%% ######*#%%%                                                                 
+           %%% *### ###* %%%                                                                
+          %%% *## %#+###+ %%%        %%%%    #%%%%%%%  *#######+   *#######*   ########*    
+         %%% *##          %%#%%     %%  %%*  ##  #%%#  ###*        *##   ###   ##           
+        *%%# ### %%%%%%%%%%%% %%%  ###  %%%  #%%%%%%*  ###   ####* *##   ###   ########*    
+        %%* ###            %%% %%% %%%%%%%%# #%  %%%#  ###    ###* *##   ###         ##*    
+       #%%* ####################* %%      %% %%   %%%# #########*  *########   ########*    
+                                                                                            
+
+  [OK] Inicializando sistema operativo...
+  [..] Comprobando memoria...
+  [..] Inicializando sistema de archivos...
+  [..] Cargando modulos del sistema...
+  [..] Inicializando servicios de red...
+  [..] Sistema operativo iniciado correctamente.
+
+  Progreso de arranque: [########------------------------------------------]  16%
+[40;97m[2J[H[?25h[40;97m==============================================================================
+                     MiOS - SISTEMA OPERATIVO EN WSL LINUX                  
+==============================================================================
+
+                %%%%#                                                                       
+               #%%%%%                                                                       
+               #%% *%%#                                                                     
+              #%% * #%%*                                                                    
+             %%% *##*+%%%                                                                   
+            %%% ######*#%%%                                                                 
+           %%% *### ###* %%%                                                                
+          %%% *## %#+###+ %%%        %%%%    #%%%%%%%  *#######+   *#######*   ########*    
+         %%% *##          %%#%%     %%  %%*  ##  #%%#  ###*        *##   ###   ##           
+        *%%# ### %%%%%%%%%%%% %%%  ###  %%%  #%%%%%%*  ###   ####* *##   ###   ########*    
+        %%* ###            %%% %%% %%%%%%%%# #%  %%%#  ###    ###* *##   ###         ##*    
+       #%%* ####################* %%      %% %%   %%%# #########*  *########   ########*    
+                                                                                            
+
+  [OK] Inicializando sistema operativo...
+  [OK] Comprobando memoria...
+  [..] Inicializando sistema de archivos...
+  [..] Cargando modulos del sistema...
+  [..] Inicializando servicios de red...
+  [..] Sistema operativo iniciado correctamente.
+
+  Progreso de arranque: [################----------------------------------]  33%
+[40;97m[2J[H[?25h[40;97m==============================================================================
+                     MiOS - SISTEMA OPERATIVO EN WSL LINUX                  
+==============================================================================
+
+                %%%%#                                                                       
+               #%%%%%                                                                       
+               #%% *%%#                                                                     
+              #%% * #%%*                                                                    
+             %%% *##*+%%%                                                                   
+            %%% ######*#%%%                                                                 
+           %%% *### ###* %%%                                                                
+          %%% *## %#+###+ %%%        %%%%    #%%%%%%%  *#######+   *#######*   ########*    
+         %%% *##          %%#%%     %%  %%*  ##  #%%#  ###*        *##   ###   ##           
+        *%%# ### %%%%%%%%%%%% %%%  ###  %%%  #%%%%%%*  ###   ####* *##   ###   ########*    
+        %%* ###            %%% %%% %%%%%%%%# #%  %%%#  ###    ###* *##   ###         ##*    
+       #%%* ####################* %%      %% %%   %%%# #########*  *########   ########*    
+                                                                                            
+
+  [OK] Inicializando sistema operativo...
+  [OK] Comprobando memoria...
+  [OK] Inicializando sistema de archivos...
+  [..] Cargando modulos del sistema...
+  [..] Inicializando servicios de red...
+  [..] Sistema operativo iniciado correctamente.
+
+  Progreso de arranque: [#########################-------------------------]  50%
+[40;97m[2J[H[?25h[40;97m==============================================================================
+                     MiOS - SISTEMA OPERATIVO EN WSL LINUX                  
+==============================================================================
+
+                %%%%#                                                                       
+               #%%%%%                                                                       
+               #%% *%%#                                                                     
+              #%% * #%%*                                                                    
+             %%% *##*+%%%                                                                   
+            %%% ######*#%%%                                                                 
+           %%% *### ###* %%%                                                                
+          %%% *## %#+###+ %%%        %%%%    #%%%%%%%  *#######+   *#######*   ########*    
+         %%% *##          %%#%%     %%  %%*  ##  #%%#  ###*        *##   ###   ##           
+        *%%# ### %%%%%%%%%%%% %%%  ###  %%%  #%%%%%%*  ###   ####* *##   ###   ########*    
+        %%* ###            %%% %%% %%%%%%%%# #%  %%%#  ###    ###* *##   ###         ##*    
+       #%%* ####################* %%      %% %%   %%%# #########*  *########   ########*    
+                                                                                            
+
+  [OK] Inicializando sistema operativo...
+  [OK] Comprobando memoria...
+  [OK] Inicializando sistema de archivos...
+  [OK] Cargando modulos del sistema...
+  [..] Inicializando servicios de red...
+  [..] Sistema operativo iniciado correctamente.
+
+  Progreso de arranque: [#################################-----------------]  66%
+[40;97m[2J[H[?25h[40;97m==============================================================================
+                     MiOS - SISTEMA OPERATIVO EN WSL LINUX                  
+==============================================================================
+
+                %%%%#                                                                       
+               #%%%%%                                                                       
+               #%% *%%#                                                                     
+              #%% * #%%*                                                                    
+             %%% *##*+%%%                                                                   
+            %%% ######*#%%%                                                                 
+           %%% *### ###* %%%                                                                
+          %%% *## %#+###+ %%%        %%%%    #%%%%%%%  *#######+   *#######*   ########*    
+         %%% *##          %%#%%     %%  %%*  ##  #%%#  ###*        *##   ###   ##           
+        *%%# ### %%%%%%%%%%%% %%%  ###  %%%  #%%%%%%*  ###   ####* *##   ###   ########*    
+        %%* ###            %%% %%% %%%%%%%%# #%  %%%#  ###    ###* *##   ###         ##*    
+       #%%* ####################* %%      %% %%   %%%# #########*  *########   ########*    
+                                                                                            
+
+  [OK] Inicializando sistema operativo...
+  [OK] Comprobando memoria...
+  [OK] Inicializando sistema de archivos...
+  [OK] Cargando modulos del sistema...
+  [OK] Inicializando servicios de red...
+  [..] Sistema operativo iniciado correctamente.
+
+  Progreso de arranque: [#########################################---------]  83%
+[40;97m[2J[H[?25h[40;97m==============================================================================
+                     MiOS - SISTEMA OPERATIVO EN WSL LINUX                  
+==============================================================================
+
+                %%%%#                                                                       
+               #%%%%%                                                                       
+               #%% *%%#                                                                     
+              #%% * #%%*                                                                    
+             %%% *##*+%%%                                                                   
+            %%% ######*#%%%                                                                 
+           %%% *### ###* %%%                                                                
+          %%% *## %#+###+ %%%        %%%%    #%%%%%%%  *#######+   *#######*   ########*    
+         %%% *##          %%#%%     %%  %%*  ##  #%%#  ###*        *##   ###   ##           
+        *%%# ### %%%%%%%%%%%% %%%  ###  %%%  #%%%%%%*  ###   ####* *##   ###   ########*    
+        %%* ###            %%% %%% %%%%%%%%# #%  %%%#  ###    ###* *##   ###         ##*    
+       #%%* ####################* %%      %% %%   %%%# #########*  *########   ########*    
+                                                                                            
+
+  [OK] Inicializando sistema operativo...
+  [OK] Comprobando memoria...
+  [OK] Inicializando sistema de archivos...
+  [OK] Cargando modulos del sistema...
+  [OK] Inicializando servicios de red...
+  [OK] Sistema operativo iniciado correctamente.
+
+  Progreso de arranque: [##################################################] 100%
+[40;97m[2J[H[?25h[40;97m[40;97m+----------------------------------------------------------------------------+
+| SISTEMA: MiOS (WSL Linux TUI)        | USUARIO: administrador               |
+| UBICACION: /root                    | MODULO: MENU PRINCIPAL              |
+| ESTADO: En menu principal                                                  |
+[40;97m+----------------------------------------------------------------------------+
+[40;97mNavegacion: [Flecha Arriba/Abajo/Izq/Der] mover | [Enter] seleccionar | [Backspace] volver
+[40;97m+----------------------------------------------------------------------------+
+[40;97m  >>> 1. Administracion de usuarios y permisos                                <<<
+[40;97m      2. Administracion de memoria RAM                                        
+[40;97m      3. Tabla de fallos de memoria                                           
+[40;97m      4. Sistema de archivos                                                  
+[40;97m      5. Ejecucion de scripts                                                 
+[40;97m      6. Administracion de red                                                
+[40;97m      7. Terminal de comandos                                                 
+[40;97m      8. Informacion del sistema                                              
+[40;97m      9. Apagar o salir del sistema operativo                                 
+[40;97m+----------------------------------------------------------------------------+
+[40;97m[2J[H[?25h[40;97m[40;97m+----------------------------------------------------------------------------+
+| SISTEMA: MiOS (WSL Linux TUI)        | USUARIO: administrador               |
+| UBICACION: /root                    | MODULO: TERMINAL DE COMANDOS        |
+| ESTADO: Terminal interactiva activa                                        |
+[40;97m+----------------------------------------------------------------------------+
+[40;97mEscriba 'help' para ver comandos o 'exit' para volver al menu.
+[40;97m
+administrador@mios:/root$ [40;97m+----------------------------------------------------------------------------+
+| COMANDOS DISPONIBLES EN MiOS                                               |
+[40;97m+----------------------------------------------------------------------------+
+| Basicos:   help, clear, whoami, pwd, date, history, exit                   |
+| Usuarios:  users, useradd, userdel, su, chmod, chown, permissions          |
+| Memoria:   memory, meminfo, free, memorymap, processes                   |
+| Fallos:    faults, faulttable, faultinfo, clearfaults                    |
+| Archivos:  ls, cd, mkdir, touch, cat, nano, cp, mv, rm, rmdir, find, tree  |
+| Scripts:   script, run, execute, scripts                                   |
+| Red:       network, ifconfig, ip, ping, hostname, netstat, nslookup      |
+[40;97m+----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root$ administrador
+[40;97m
+administrador@mios:/root$ /root
+[40;97m
+administrador@mios:/root$ 2026-11-22 22:46:16
+[40;97m
+administrador@mios:/root$ [40;97m+----------------------------------------------------------------------------+
+| USUARIO            | ROL            | DIRECTORIO HOME    | ESTADO           |
+[40;97m+----------------------------------------------------------------------------+
+| administrador      | administrador  | /root              | ACTIVO           |
+| usuario            | estandar       | /home/usuario      | DISPONIBLE       |
+| tester             | estandar       | /home/tester       | DISPONIBLE       |
+[40;97m+----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root$ [40;97mError: El usuario ya existe.
+[40;97m
+administrador@mios:/root$ Sesion cambiada a 'tester' (ubicacion: /home/tester).
+[40;97m
+tester@mios:/home/tester$ tester
+[40;97m
+tester@mios:/home/tester$ Sesion cambiada a 'administrador' (ubicacion: /root).
+[40;97m
+administrador@mios:/root$ [40;97mmkdir: Ya existe un elemento con ese nombre.
+[40;97m
+administrador@mios:/root$ [40;97m
+administrador@mios:/root/carpeta_prueba$ /root/carpeta_prueba
+[40;97m
+administrador@mios:/root/carpeta_prueba$ Marca de tiempo actualizada para 'archivo1.txt'.
+[40;97m
+administrador@mios:/root/carpeta_prueba$ Archivo 'archivo1.txt' guardado.
+[40;97m
+administrador@mios:/root/carpeta_prueba$ Hola desde prueba WSL
+[40;97m
+administrador@mios:/root/carpeta_prueba$ Permisos actualizados para 'archivo1.txt': 0750 (-rwxr-x---) [modelo interno MiOS].
+[40;97m
+administrador@mios:/root/carpeta_prueba$ [40;97m+----------------------------------------------------------------------------+
+| PERMISOS INTERNOS DE MiOS (NO ALTERA PERMISOS REALES DEL HOST LINUX)      |
+[40;97m+----------------------------------------------------------------------------+
+| Recurso:     archivo1.txt                                                  |
+| Tipo:        Archivo                                                       |
+| Propietario: administrador                                                 |
+| Grupo:       users                                                         |
+| Octal/RWX:   0750  (-rwxr-x---)                                          |
+[40;97m+----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root/carpeta_prueba$ [40;97m+----------------------------------------------------------------------------+
+| PERMISOS    | PROPIETARIO    | TIPO   | TAM(B)   | NOMBRE                    |
+[40;97m+----------------------------------------------------------------------------+
+| -rwxr-x---  | administrador  | ARCH   | 22       | archivo1.txt              |
+[40;97m+----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root/carpeta_prueba$ /root/carpeta_prueba
+|-- archivo1.txt
+[40;97m
+administrador@mios:/root/carpeta_prueba$ /root/carpeta_prueba/archivo1.txt
+[40;97m
+administrador@mios:/root/carpeta_prueba$ Copiado 'archivo1.txt' -> 'archivo2.txt'.
+[40;97m
+administrador@mios:/root/carpeta_prueba$ Actualizado 'archivo2.txt' -> 'archivo2_ren.txt'.
+[40;97m
+administrador@mios:/root/carpeta_prueba$ Archivo 'archivo2_ren.txt' eliminado.
+[40;97m
+administrador@mios:/root/carpeta_prueba$ [40;97m
+administrador@mios:/root$ [40;97mrmdir: El directorio no esta vacio.
+[40;97m
+administrador@mios:/root$ +----------------------------------------------------------------------------+
+|                    ADMINISTRACION RAM (WSL /proc/meminfo)                  |
++----------------------------------------------------------------------------+
+| Memoria total:         5866 MB                                             |
+| Memoria utilizada:      487 MB                                             |
+| Memoria disponible:    5379 MB                                             |
+| Memoria libre:         5344 MB                                             |
+| Uso de memoria:        8.3 %                                              |
++----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root$ +----------------------------------------------------------------------------+
+|                    ADMINISTRACION RAM (WSL /proc/meminfo)                  |
++----------------------------------------------------------------------------+
+| Memoria total:         5866 MB                                             |
+| Memoria utilizada:      487 MB                                             |
+| Memoria disponible:    5379 MB                                             |
+| Memoria libre:         5344 MB                                             |
+| Uso de memoria:        8.3 %                                              |
++----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root$ +----------------------------------------------------------------------------+
+|                    ADMINISTRACION RAM (WSL /proc/meminfo)                  |
++----------------------------------------------------------------------------+
+| Memoria total:         5866 MB                                             |
+| Memoria utilizada:      487 MB                                             |
+| Memoria disponible:    5379 MB                                             |
+| Memoria libre:         5344 MB                                             |
+| Uso de memoria:        8.3 %                                              |
++----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root$ +----------------------------------------------------------------------------+
+|                   MAPA DE MEMORIA DEL PROCESO ACTUAL (/proc/self/maps)     |
++----------------------------------------------------------------------------+
+| 5f6b750a0000-5f6b750a2000 r--p 00000000 08:30 2708                       / |
+| 5f6b750a2000-5f6b750a9000 r-xp 00002000 08:30 2708                       / |
+| 5f6b750a9000-5f6b750ad000 r--p 00009000 08:30 2708                       / |
+| 5f6b750ad000-5f6b750ae000 r--p 0000d000 08:30 2708                       / |
+| 5f6b750ae000-5f6b750af000 rw-p 0000e000 08:30 2708                       / |
+| 5f6ba46ec000-5f6ba470d000 rw-p 00000000 00:00 0                          [ |
+| 77ca14400000-77ca14428000 r--p 00000000 08:30 13595                      / |
+| 77ca14428000-77ca145c0000 r-xp 00028000 08:30 13595                      / |
+| 77ca145c0000-77ca1460e000 r--p 001c0000 08:30 13595                      / |
+| 77ca1460e000-77ca14612000 r--p 0020e000 08:30 13595                      / |
+| 77ca14612000-77ca14614000 rw-p 00212000 08:30 13595                      / |
+| 77ca14614000-77ca14621000 rw-p 00000000 00:00 0                            |
+[40;97m+----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root$ +----------------------------------------------------------------------------+
+|               PROCESOS EN EJECUCION EN WSL (ps -eo pid,comm,rss)          |
++----------------------------------------------------------------------------+
+|     PID COMMAND           RSS                                              |
+|     232 unattended-upgr 32640                                              |
+|     159 networkd-dispat 29776                                              |
+|      61 systemd-journal 27932                                              |
+|       1 systemd         15632                                              |
+|      96 systemd-resolve 14440                                              |
+|     452 systemd         13732                                              |
+|     380 systemd         13588                                              |
+|     110 systemd-udevd   12128                                              |
+|     164 systemd-logind   9552                                              |
+|     233 chronyd          7960                                              |
+|     713 head             7900                                              |
+|     192 rsyslogd         5992                                              |
+|     477 bash             5928                                              |
+|     446 su               5652                                              |
+[40;97m+----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root$ [40;97m+----------------------------------------------------------------------------+
+| #   | PROCESO         | DIRECCION/PAGINA   | TIPO DE FALLO     | ESTADO      |
+[40;97m+----------------------------------------------------------------------------+
+| 1   | mios_kernel_sim | 0x00000000004012A0 | Page Fault (Simul | Registrado  |
+      Fecha/Hora: 2026-11-22 22:32:03 | Origen: Registro Interno/Simulado
+[40;97m+----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root$ [40;97m+----------------------------------------------------------------------------+
+| INFORMACION DE FALLOS DE MEMORIA (REAL vs SIMULADO)                        |
+[40;97m+----------------------------------------------------------------------------+
+| Total registros almacenados: 1                                             |
+| - Senales reales (SIGSEGV/SIGBUS): capturadas si ocurren durante ejecucion. |
+| - Fallos de pagina de hardware (MMU): gestionados por el kernel de Linux/WSL|
+| - Eventos de prueba/simulados: registrados en bitacora interna persistente.  |
+[40;97m+----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root$ [40;97m+----------------------------------------------------------------------------+
+| NOMBRE DE HOST E IP                                                        |
+[40;97m+----------------------------------------------------------------------------+
+| DESKTOP-7MO6856                                                            |
+| 172.28.60.146                                                              |
+[40;97m+----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root$ [40;97m+----------------------------------------------------------------------------+
+| DIRECCIONES IP Y PUERTA DE ENLACE                                          |
+[40;97m+----------------------------------------------------------------------------+
+| 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group  |
+|     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00                  |
+|     inet 127.0.0.1/8 scope host lo                                         |
+|        valid_lft forever preferred_lft forever                             |
+|     inet6 ::1/128 scope host proto kernel_lo                               |
+|        valid_lft forever preferred_lft forever                             |
+| 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1472 qdisc mq state UP grou |
+|     link/ether 00:15:5d:c3:69:25 brd ff:ff:ff:ff:ff:ff                     |
+|     altname enx00155dc36925                                                |
+|     inet 172.28.60.146/20 brd 172.28.63.255 scope global eth0              |
+|        valid_lft forever preferred_lft forever                             |
+|     inet6 fe80::215:5dff:fec3:6925/64 scope link proto kernel_ll           |
+|        valid_lft forever preferred_lft forever                             |
+| --- RUTA ---                                                               |
+| default via 172.28.48.1 dev eth0 proto kernel onlink                       |
+| 172.28.48.0/20 dev eth0 proto kernel scope link src 172.28.60.146          |
+[40;97m+----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root$ [40;97m+----------------------------------------------------------------------------+
+| ESTADO DE RED Y DNS (WSL)                                                  |
+[40;97m+----------------------------------------------------------------------------+
+| lo               UNKNOWN        127.0.0.1/8 ::1/128                        |
+| eth0             UP             172.28.60.146/20 fe80::215:5dff:fec3:6925/ |
+| # This file was automatically generated by WSL. To stop automatic generati |
+| # [network]                                                                |
+| # generateResolvConf = false                                               |
+| nameserver 172.28.48.1                                                     |
+[40;97m+----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root$   1  pwd
+  2  touch archivo1.txt
+  3  nano archivo1.txt Hola desde prueba WSL
+  4  cat archivo1.txt
+  5  chmod 0750 archivo1.txt
+  6  permissions archivo1.txt
+  7  ls
+  8  tree
+  9  find archivo1
+ 10  cp archivo1.txt archivo2.txt
+ 11  mv archivo2.txt archivo2_ren.txt
+ 12  rm archivo2_ren.txt
+ 13  cd ..
+ 14  rmdir carpeta_prueba
+ 15  memory
+ 16  meminfo
+ 17  free
+ 18  memorymap
+ 19  processes
+ 20  faults
+ 21  faultinfo
+ 22  hostname
+ 23  ip
+ 24  network
+ 25  history
+ 26  exit
+ 27  ls
+ 28  exit
+ 29  help
+ 30  whoami
+ 31  pwd
+ 32  date
+ 33  users
+ 34  useradd tester user
+ 35  su tester
+ 36  whoami
+ 37  su administrador
+ 38  mkdir carpeta_prueba
+ 39  cd carpeta_prueba
+ 40  pwd
+ 41  touch archivo1.txt
+ 42  nano archivo1.txt Hola desde prueba WSL
+ 43  cat archivo1.txt
+ 44  chmod 0750 archivo1.txt
+ 45  permissions archivo1.txt
+ 46  ls
+ 47  tree
+ 48  find archivo1
+ 49  cp archivo1.txt archivo2.txt
+ 50  mv archivo2.txt archivo2_ren.txt
+ 51  rm archivo2_ren.txt
+ 52  cd ..
+ 53  rmdir carpeta_prueba
+ 54  memory
+ 55  meminfo
+ 56  free
+ 57  memorymap
+ 58  processes
+ 59  faults
+ 60  faultinfo
+ 61  hostname
+ 62  ip
+ 63  network
+ 64  history
+[40;97m
+administrador@mios:/root$ [40;97m[2J[H[?25h[40;97m[40;97m+----------------------------------------------------------------------------+
+| SISTEMA: MiOS (WSL Linux TUI)        | USUARIO: administrador               |
+| UBICACION: /root                    | MODULO: MENU PRINCIPAL              |
+| ESTADO: En menu principal                                                  |
+[40;97m+----------------------------------------------------------------------------+
+[40;97mNavegacion: [Flecha Arriba/Abajo/Izq/Der] mover | [Enter] seleccionar | [Backspace] volver
+[40;97m+----------------------------------------------------------------------------+
+[40;97m      1. Administracion de usuarios y permisos                                
+[40;97m      2. Administracion de memoria RAM                                        
+[40;97m      3. Tabla de fallos de memoria                                           
+[40;97m      4. Sistema de archivos                                                  
+[40;97m      5. Ejecucion de scripts                                                 
+[40;97m      6. Administracion de red                                                
+[40;97m  >>> 7. Terminal de comandos                                                 <<<
+[40;97m      8. Informacion del sistema                                              
+[40;97m      9. Apagar o salir del sistema operativo                                 
+[40;97m+----------------------------------------------------------------------------+
+[40;97m[2J[H[?25h[40;97mApagando MiOS... Hasta pronto.
+[0m[?25h[40;97m[2J[H[?25h[40;97m[2J[H[?25h[40;97m==============================================================================
+                     MiOS - SISTEMA OPERATIVO EN WSL LINUX                  
+==============================================================================
+
+                %%%%#                                                                       
+               #%%%%%                                                                       
+               #%% *%%#                                                                     
+              #%% * #%%*                                                                    
+             %%% *##*+%%%                                                                   
+            %%% ######*#%%%                                                                 
+           %%% *### ###* %%%                                                                
+          %%% *## %#+###+ %%%        %%%%    #%%%%%%%  *#######+   *#######*   ########*    
+         %%% *##          %%#%%     %%  %%*  ##  #%%#  ###*        *##   ###   ##           
+        *%%# ### %%%%%%%%%%%% %%%  ###  %%%  #%%%%%%*  ###   ####* *##   ###   ########*    
+        %%* ###            %%% %%% %%%%%%%%# #%  %%%#  ###    ###* *##   ###         ##*    
+       #%%* ####################* %%      %% %%   %%%# #########*  *########   ########*    
+                                                                                            
+
+  [OK] Inicializando sistema operativo...
+  [..] Comprobando memoria...
+  [..] Inicializando sistema de archivos...
+  [..] Cargando modulos del sistema...
+  [..] Inicializando servicios de red...
+  [..] Sistema operativo iniciado correctamente.
+
+  Progreso de arranque: [########------------------------------------------]  16%
+[40;97m[2J[H[?25h[40;97m==============================================================================
+                     MiOS - SISTEMA OPERATIVO EN WSL LINUX                  
+==============================================================================
+
+                %%%%#                                                                       
+               #%%%%%                                                                       
+               #%% *%%#                                                                     
+              #%% * #%%*                                                                    
+             %%% *##*+%%%                                                                   
+            %%% ######*#%%%                                                                 
+           %%% *### ###* %%%                                                                
+          %%% *## %#+###+ %%%        %%%%    #%%%%%%%  *#######+   *#######*   ########*    
+         %%% *##          %%#%%     %%  %%*  ##  #%%#  ###*        *##   ###   ##           
+        *%%# ### %%%%%%%%%%%% %%%  ###  %%%  #%%%%%%*  ###   ####* *##   ###   ########*    
+        %%* ###            %%% %%% %%%%%%%%# #%  %%%#  ###    ###* *##   ###         ##*    
+       #%%* ####################* %%      %% %%   %%%# #########*  *########   ########*    
+                                                                                            
+
+  [OK] Inicializando sistema operativo...
+  [OK] Comprobando memoria...
+  [..] Inicializando sistema de archivos...
+  [..] Cargando modulos del sistema...
+  [..] Inicializando servicios de red...
+  [..] Sistema operativo iniciado correctamente.
+
+  Progreso de arranque: [################----------------------------------]  33%
+[40;97m[2J[H[?25h[40;97m==============================================================================
+                     MiOS - SISTEMA OPERATIVO EN WSL LINUX                  
+==============================================================================
+
+                %%%%#                                                                       
+               #%%%%%                                                                       
+               #%% *%%#                                                                     
+              #%% * #%%*                                                                    
+             %%% *##*+%%%                                                                   
+            %%% ######*#%%%                                                                 
+           %%% *### ###* %%%                                                                
+          %%% *## %#+###+ %%%        %%%%    #%%%%%%%  *#######+   *#######*   ########*    
+         %%% *##          %%#%%     %%  %%*  ##  #%%#  ###*        *##   ###   ##           
+        *%%# ### %%%%%%%%%%%% %%%  ###  %%%  #%%%%%%*  ###   ####* *##   ###   ########*    
+        %%* ###            %%% %%% %%%%%%%%# #%  %%%#  ###    ###* *##   ###         ##*    
+       #%%* ####################* %%      %% %%   %%%# #########*  *########   ########*    
+                                                                                            
+
+  [OK] Inicializando sistema operativo...
+  [OK] Comprobando memoria...
+  [OK] Inicializando sistema de archivos...
+  [..] Cargando modulos del sistema...
+  [..] Inicializando servicios de red...
+  [..] Sistema operativo iniciado correctamente.
+
+  Progreso de arranque: [#########################-------------------------]  50%
+[40;97m[2J[H[?25h[40;97m==============================================================================
+                     MiOS - SISTEMA OPERATIVO EN WSL LINUX                  
+==============================================================================
+
+                %%%%#                                                                       
+               #%%%%%                                                                       
+               #%% *%%#                                                                     
+              #%% * #%%*                                                                    
+             %%% *##*+%%%                                                                   
+            %%% ######*#%%%                                                                 
+           %%% *### ###* %%%                                                                
+          %%% *## %#+###+ %%%        %%%%    #%%%%%%%  *#######+   *#######*   ########*    
+         %%% *##          %%#%%     %%  %%*  ##  #%%#  ###*        *##   ###   ##           
+        *%%# ### %%%%%%%%%%%% %%%  ###  %%%  #%%%%%%*  ###   ####* *##   ###   ########*    
+        %%* ###            %%% %%% %%%%%%%%# #%  %%%#  ###    ###* *##   ###         ##*    
+       #%%* ####################* %%      %% %%   %%%# #########*  *########   ########*    
+                                                                                            
+
+  [OK] Inicializando sistema operativo...
+  [OK] Comprobando memoria...
+  [OK] Inicializando sistema de archivos...
+  [OK] Cargando modulos del sistema...
+  [..] Inicializando servicios de red...
+  [..] Sistema operativo iniciado correctamente.
+
+  Progreso de arranque: [#################################-----------------]  66%
+[40;97m[2J[H[?25h[40;97m==============================================================================
+                     MiOS - SISTEMA OPERATIVO EN WSL LINUX                  
+==============================================================================
+
+                %%%%#                                                                       
+               #%%%%%                                                                       
+               #%% *%%#                                                                     
+              #%% * #%%*                                                                    
+             %%% *##*+%%%                                                                   
+            %%% ######*#%%%                                                                 
+           %%% *### ###* %%%                                                                
+          %%% *## %#+###+ %%%        %%%%    #%%%%%%%  *#######+   *#######*   ########*    
+         %%% *##          %%#%%     %%  %%*  ##  #%%#  ###*        *##   ###   ##           
+        *%%# ### %%%%%%%%%%%% %%%  ###  %%%  #%%%%%%*  ###   ####* *##   ###   ########*    
+        %%* ###            %%% %%% %%%%%%%%# #%  %%%#  ###    ###* *##   ###         ##*    
+       #%%* ####################* %%      %% %%   %%%# #########*  *########   ########*    
+                                                                                            
+
+  [OK] Inicializando sistema operativo...
+  [OK] Comprobando memoria...
+  [OK] Inicializando sistema de archivos...
+  [OK] Cargando modulos del sistema...
+  [OK] Inicializando servicios de red...
+  [..] Sistema operativo iniciado correctamente.
+
+  Progreso de arranque: [#########################################---------]  83%
+[40;97m[2J[H[?25h[40;97m==============================================================================
+                     MiOS - SISTEMA OPERATIVO EN WSL LINUX                  
+==============================================================================
+
+                %%%%#                                                                       
+               #%%%%%                                                                       
+               #%% *%%#                                                                     
+              #%% * #%%*                                                                    
+             %%% *##*+%%%                                                                   
+            %%% ######*#%%%                                                                 
+           %%% *### ###* %%%                                                                
+          %%% *## %#+###+ %%%        %%%%    #%%%%%%%  *#######+   *#######*   ########*    
+         %%% *##          %%#%%     %%  %%*  ##  #%%#  ###*        *##   ###   ##           
+        *%%# ### %%%%%%%%%%%% %%%  ###  %%%  #%%%%%%*  ###   ####* *##   ###   ########*    
+        %%* ###            %%% %%% %%%%%%%%# #%  %%%#  ###    ###* *##   ###         ##*    
+       #%%* ####################* %%      %% %%   %%%# #########*  *########   ########*    
+                                                                                            
+
+  [OK] Inicializando sistema operativo...
+  [OK] Comprobando memoria...
+  [OK] Inicializando sistema de archivos...
+  [OK] Cargando modulos del sistema...
+  [OK] Inicializando servicios de red...
+  [OK] Sistema operativo iniciado correctamente.
+
+  Progreso de arranque: [##################################################] 100%
+[40;97m[2J[H[?25h[40;97m[40;97m+----------------------------------------------------------------------------+
+| SISTEMA: MiOS (WSL Linux TUI)        | USUARIO: administrador               |
+| UBICACION: /root                    | MODULO: MENU PRINCIPAL              |
+| ESTADO: En menu principal                                                  |
+[40;97m+----------------------------------------------------------------------------+
+[40;97mNavegacion: [Flecha Arriba/Abajo/Izq/Der] mover | [Enter] seleccionar | [Backspace] volver
+[40;97m+----------------------------------------------------------------------------+
+[40;97m  >>> 1. Administracion de usuarios y permisos                                <<<
+[40;97m      2. Administracion de memoria RAM                                        
+[40;97m      3. Tabla de fallos de memoria                                           
+[40;97m      4. Sistema de archivos                                                  
+[40;97m      5. Ejecucion de scripts                                                 
+[40;97m      6. Administracion de red                                                
+[40;97m      7. Terminal de comandos                                                 
+[40;97m      8. Informacion del sistema                                              
+[40;97m      9. Apagar o salir del sistema operativo                                 
+[40;97m+----------------------------------------------------------------------------+
+[40;97m[2J[H[?25h[40;97m[40;97m+----------------------------------------------------------------------------+
+| SISTEMA: MiOS (WSL Linux TUI)        | USUARIO: administrador               |
+| UBICACION: /root                    | MODULO: TERMINAL DE COMANDOS        |
+| ESTADO: Terminal interactiva activa                                        |
+[40;97m+----------------------------------------------------------------------------+
+[40;97mEscriba 'help' para ver comandos o 'exit' para volver al menu.
+[40;97m
+administrador@mios:/root$ [40;97m+----------------------------------------------------------------------------+
+| PERMISOS    | PROPIETARIO    | TIPO   | TAM(B)   | NOMBRE                    |
+[40;97m+----------------------------------------------------------------------------+
+| drwxr-xr-x  | administrador  | DIR    | 0        | carpeta_prueba            |
+[40;97m+----------------------------------------------------------------------------+
+[40;97m
+administrador@mios:/root$ [40;97m[2J[H[?25h[40;97m[40;97m+----------------------------------------------------------------------------+
+| SISTEMA: MiOS (WSL Linux TUI)        | USUARIO: administrador               |
+| UBICACION: /root                    | MODULO: MENU PRINCIPAL              |
+| ESTADO: En menu principal                                                  |
+[40;97m+----------------------------------------------------------------------------+
+[40;97mNavegacion: [Flecha Arriba/Abajo/Izq/Der] mover | [Enter] seleccionar | [Backspace] volver
+[40;97m+----------------------------------------------------------------------------+
+[40;97m      1. Administracion de usuarios y permisos                                
+[40;97m      2. Administracion de memoria RAM                                        
+[40;97m      3. Tabla de fallos de memoria                                           
+[40;97m      4. Sistema de archivos                                                  
+[40;97m      5. Ejecucion de scripts                                                 
+[40;97m      6. Administracion de red                                                
+[40;97m  >>> 7. Terminal de comandos                                                 <<<
+[40;97m      8. Informacion del sistema                                              
+[40;97m      9. Apagar o salir del sistema operativo                                 
+[40;97m+----------------------------------------------------------------------------+
+[40;97m[2J[H[?25h[40;97mApagando MiOS... Hasta pronto.
+[0m[?25h

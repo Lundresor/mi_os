@@ -1,0 +1,288 @@
+/* Fixed local JerryScript payload in a separate user mapping. No web code. */
+#define MJS_BASE 0x40000000u
+#define MJS_DATA 0x40080000u
+#define MJS_STACK 0x40131000u
+#define MJS_DATA_SIZE (544u*1024u)
+#define MJS_STACK_SIZE (128u*1024u)
+extern const uint8_t mjs_blob_start[],mjs_blob_end[],mjs_data_start[],mjs_data_end[];
+static uint32_t mjs_pt[1024] __attribute__((aligned(4096)));
+static uint8_t mjs_data[MJS_DATA_SIZE] __attribute__((aligned(4096)));
+static uint8_t mjs_stack[MJS_STACK_SIZE] __attribute__((aligned(4096)));
+static unsigned mjs_passed,mjs_peak,mjs_total;
+static void mjs_map_range(uint32_t v,uint32_t p,unsigned n,unsigned flags){
+    for(unsigned i=0;i<n;i+=MP_PAGE)mjs_pt[((v+i)>>12)&1023u]=(p+i)|flags;
+}
+static unsigned mjs_code_size(void){return mp_addr(mjs_blob_end)-mp_addr(mjs_blob_start);}
+static unsigned mjs_init_size(void){return mp_addr(mjs_data_end)-mp_addr(mjs_data_start);}
+static int mjs_ready(void){
+    return mp_ready() && js_cpu_ok() && mjs_code_size()>0 && mjs_code_size()<=512u*1024u && !(mjs_code_size()&4095u) && !(mp_addr(mjs_blob_start)&4095u) && mjs_init_size()<=MP_PAGE && mp_addr(mjs_blob_end)<MP_MAP && mp_addr(mjs_stack)+sizeof mjs_stack<MP_MAP && mp_addr(mjs_data)+sizeof mjs_data<MP_MAP && mp_addr(mjs_pt)+sizeof mjs_pt<MP_MAP;
+}
+static void mjs_map(void){
+    mp_map();
+    /* Revoke all low user mappings from the earlier fixed-probe lab. */
+    for(unsigned t=0;t<8;t++)for(unsigned p=0;p<1024;p++)mp_pt[t][p]&=~4u;
+    for(unsigned i=0;i<1024;i++)mjs_pt[i]=0;
+    mp_pd[MJS_BASE>>22]=mp_addr(mjs_pt)|7u;
+    mjs_map_range(MJS_BASE,mp_addr(mjs_blob_start),mjs_code_size(),5u);
+    mjs_map_range(MJS_DATA,mp_addr(mjs_data),sizeof mjs_data,7u);
+    mjs_map_range(MJS_STACK,mp_addr(mjs_stack),sizeof mjs_stack,7u);
+}
+/* Additional CPU traps for this fixed payload; not a general process ABI. */
+extern void mjs_isr_nm(void),mjs_isr_mf(void),mjs_isr_ss(void),mjs_isr_np(void),mjs_isr_ts(void),mjs_isr_db(void),mjs_isr_bp(void),mjs_isr_of(void),mjs_isr_br(void),mjs_isr_ac(void),mjs_isr_xm(void);
+__asm__(".text\n"
+".global mjs_isr_nm,mjs_isr_mf,mjs_isr_ss,mjs_isr_np,mjs_isr_ts,mjs_isr_db,mjs_isr_bp,mjs_isr_of,mjs_isr_br,mjs_isr_ac,mjs_isr_xm\n"
+"mjs_isr_nm: pushl $0; pushl $7; jmp mp_trap\n"
+"mjs_isr_mf: pushl $0; pushl $16; jmp mp_trap\n"
+"mjs_isr_ss: pushl $12; jmp mp_trap\n"
+"mjs_isr_np: pushl $11; jmp mp_trap\n"
+"mjs_isr_ts: pushl $10; jmp mp_trap\n"
+"mjs_isr_db: pushl $0; pushl $1; jmp mp_trap\n"
+"mjs_isr_bp: pushl $0; pushl $3; jmp mp_trap\n"
+"mjs_isr_of: pushl $0; pushl $4; jmp mp_trap\n"
+"mjs_isr_br: pushl $0; pushl $5; jmp mp_trap\n"
+"mjs_isr_ac: pushl $17; jmp mp_trap\n"
+"mjs_isr_xm: pushl $0; pushl $19; jmp mp_trap\n");
+#define MJS_INPUT_CAP 128u
+#define MJS_OUTPUT_CAP 512u
+/* Session memory is retained only during a synchronous local console session.
+ * A fault, stop, explicit exit or limit discards the entire private arena. */
+static unsigned mjs_session_live,mjs_session_count,mjs_session_used;
+#define MJS_SESSION_MAX 32u
+#define MJS_SESSION_HEAP (128u*1024u)
+static void mjs_session_close(void){
+    mp_clear(mjs_data,sizeof mjs_data);mp_clear(mjs_stack,sizeof mjs_stack);
+    mjs_session_live=mjs_session_count=mjs_session_used=0;
+}
+static int mjs_run_ex(unsigned n,const char *input,char *output,unsigned *status){
+    unsigned input_len=0;
+    if(n==14&&!mjs_session_live)return 0;
+    if(n!=14&&mjs_session_live)return 0;
+    if(n>=12){
+        if(!output||!status||(n!=15&&!input))return 0;
+        *status=0;output[0]=0;
+        if(n!=15){
+            while(input_len<MJS_INPUT_CAP&&input[input_len])input_len++;
+            if(!input_len||input_len>=MJS_INPUT_CAP)return 0;
+        }
+    }
+    unsigned char fpu[108] __attribute__((aligned(16)));
+    uint32_t old0=mp_get0(),old3=mp_get3();
+    volatile uint32_t *mail=(volatile uint32_t *)mjs_data;
+    if(n==14)mp_clear(mjs_data,MP_PAGE);
+    else {
+        mp_clear(mjs_data,sizeof mjs_data);
+        for(unsigned i=0;i<mjs_init_size();i++)mjs_data[MP_PAGE+i]=mjs_data_start[i];
+    }
+    mp_clear(mjs_stack,sizeof mjs_stack);
+    mail[0]=n;mail[6]=mp_addr(&mp_sentinel);
+    if(n>=12){mail[8]=input_len;for(unsigned i=0;i<input_len;i++)mjs_data[64+i]=(uint8_t)input[i];}
+    mjs_map();mp_vector=0xffffffffu;mp_error=mp_cr2=mp_result=0;mp_ticks=0;mp_tick_limit=n==7?100:300;mp_active=1;
+    uint8_t mask=inb(0x21);
+    unsigned saved_fpu=js_fpu_begin(fpu);uint32_t fpu0=mp_get0();
+    outb(0x21,0xfe);outb(0x43,0x34);outb(0x40,0x9c);outb(0x40,0x2e);
+    mp_set3(mp_addr(mp_pd));mp_set0(fpu0|0x80010000u);
+    mp_enter(MJS_BASE,MJS_STACK+MJS_STACK_SIZE,0x202u);
+    mp_set0(fpu0);mp_set3(old3);mp_active=0;
+    outb(0x21,0xff);outb(0x43,0x30);outb(0x40,0x0c);outb(0x40,0xe9);outb(0x21,mask);
+    js_fpu_end(saved_fpu,fpu);mp_tick_limit=5;
+    int ok=mail[1]==3 && mp_sentinel==0x13579bdfu && mp_cpl()==0 && mp_get0()==old0 && mp_get3()==old3;
+    if(n==5)ok=ok&&mp_vector==14&&(mp_error&7u)==5&&mp_cr2==mail[6];
+    else if(n==6)ok=ok&&mp_vector==14&&(mp_error&7u)==7&&mp_cr2==MJS_BASE;
+    else if(n==7)ok=ok&&mp_vector==32&&mp_ticks==100&&mail[7]==0x4a5300aau;
+    else if(n==9)ok=ok&&mp_vector==129&&mp_result==0x4a5300f0u&&mail[5]==77;
+    else {ok=ok&&mp_vector==129&&mp_result==0x4a530001u&&mail[2]==524280u&&mail[3]<=mail[2];if(n==3)ok=ok&&mail[4]==1;if(mail[3]>mjs_peak)mjs_peak=mail[3];}
+    if(n>=12&&ok){
+        unsigned st=mail[9],len=mail[10];
+        ok=st>=1&&st<=4&&len<MJS_OUTPUT_CAP&&(st==1||len==0);
+        if(ok){
+            *status=st;
+            /* VGA-safe ASCII only: no control characters or escape sequences. */
+            for(unsigned i=0;i<len;i++){unsigned c=mjs_data[256+i];output[i]=(c>=32&&c<=126)?(char)c:'?';}
+            output[len]=0;
+        }
+    }
+    if(!ok){info_field("Vector: ",mp_vector,"");info_field("Error CPU: ",mp_error,"");info_field("Resultado: ",mp_result,"");info_field("Ticks: ",mp_ticks,"");}
+    if(n>=13&&ok&&mail[11]<=mail[2]){
+        mjs_session_used=mail[11];mjs_session_count++;
+        if(*status==3||mjs_session_used>MJS_SESSION_HEAP||mjs_session_count>=MJS_SESSION_MAX){
+            mjs_session_close();
+        }else{mjs_session_live=1;mp_clear(mjs_data,MP_PAGE);mp_clear(mjs_stack,sizeof mjs_stack);}
+    }else {if(n>=13)ok=0;mjs_session_close();}
+    return ok;
+}
+static int mjs_run(unsigned n){return mjs_run_ex(n,0,0,0);}
+static const uint8_t mjs_vec[]={0,1,3,4,5,6,7,10,11,12,13,14,16,17,19,32,129};
+static void (*const mjs_handlers[])(void)={mp_isr_de,mjs_isr_db,mjs_isr_bp,mjs_isr_of,mjs_isr_br,mp_isr_ud,mjs_isr_nm,mjs_isr_ts,mjs_isr_np,mjs_isr_ss,mp_isr_gp,mp_isr_pf,mjs_isr_mf,mjs_isr_ac,mjs_isr_xm,mp_isr_timer,mp_isr_exit};
+static int mjs_install(idt_entry_t *saved){
+    if(!mjs_ready()){vga_print("[ERROR] Requiere CPL0, x87, 32 MiB y paginacion OFF.\n");return 0;}
+    lite_idle_init();mp_setup_tss();
+    if(inb(0xa1)!=0xff){vga_print("[ERROR] PIC secundario activo.\n");return 0;}
+    for(unsigned i=0;i<sizeof mjs_vec;i++){saved[i]=idt[mjs_vec[i]];idt_set_gate(mjs_vec[i],mp_addr(mjs_handlers[i]),0x08,mjs_vec[i]==129?0xee:0x8e);}
+    return 1;
+}
+static void mjs_restore(const idt_entry_t *saved){for(unsigned i=0;i<sizeof mjs_vec;i++)idt[mjs_vec[i]]=saved[i];}
+static void mjs_test(void){
+static const uint8_t order[]={0,1,2,10,3,11,4,5,6,7,8,9,8};
+    static const char *const names[]={"JerryScript CPL3: aritmetica/x87","Arrays y JSON","Error de sintaxis","Excepcion JS","Limite VM","Variable definida","Contexto limpio","Lectura kernel denegada (#PF)","Codigo de usuario solo lectura (#PF)","Bucle JS detenido por IRQ0","Recuperacion tras temporizador","Fatal simulado recuperado","Recuperacion tras fatal"};
+    idt_entry_t saved[sizeof mjs_vec];
+    if(!mjs_install(saved))return;
+    mjs_passed=mjs_total=mjs_peak=0;
+    for(unsigned i=0;i<sizeof order;i++){
+        int ok=mjs_run(order[i]);mjs_total++;mjs_passed+=ok;vga_print(ok?"[OK] ":"[ERROR] ");vga_print(names[i]);vga_putc('\n');if(!ok)break;
+    }
+    mjs_restore(saved);
+    info_field("JerryScript CPL3: ",mjs_passed,"/13");
+    info_field("Pico heap observado: ",mjs_peak," bytes");
+    vga_print("Paginacion retirada. Solo pruebas fijas; JS web OFF.\n");
+}
+static int mjs_eval_local(const char *src,char *out,unsigned *st){
+    idt_entry_t saved[sizeof mjs_vec];
+    if(!mjs_install(saved))return 0;
+    int ok=mjs_run_ex(12,src,out,st);
+    mjs_restore(saved);return ok;
+}
+static int mjs_local_ready(void){
+    if(active_uid){vga_print("Solo administrador.\n");return 0;}
+    return 1;
+}
+static int mjs_local_print(const char *src){
+    char out[MJS_OUTPUT_CAP];unsigned status=0;
+    if(!mjs_eval_local(src,out,&status)){vga_print("[ERROR] Ejecucion CPL3 interrumpida o invalida.\n");return 0;}
+    if(status==1){vga_print(out);vga_putc('\n');}
+    else if(status==2)vga_print("[ERROR] Sintaxis o excepcion JavaScript.\n");
+    else if(status==3)vga_print("[ERROR] Limite VM alcanzado.\n");
+    else vga_print("[ERROR] Resultado demasiado largo (max 511 bytes).\n");
+    return 1;
+}
+static void mjs_local_test(void){
+    static const struct {const char *src,*out;unsigned status;} t[]={
+        {"6*7","42",1},{"Math.sqrt(144)","12",1},
+        {"[1,2,3].map(n=>n*2).join(',')","2,4,6",1},
+        {"var = ;","",2},{"throw new Error('prueba')","",2},
+        {"while(true){}","",3},{"'x'.repeat(512)","",4},
+        {"'a\\nb'","a?b",1},{"var previa=5; previa","5",1},
+        {"typeof previa","undefined",1},{"2+2","4",1}};
+    unsigned pass=0;char out[MJS_OUTPUT_CAP];
+    for(unsigned i=0;i<sizeof t/sizeof t[0];i++){
+        unsigned st=0;int ok=mjs_eval_local(t[i].src,out,&st)&&st==t[i].status&&str_eq_k(out,t[i].out);
+        vga_print(ok?"[OK] ":"[ERROR] ");vga_print(t[i].src);vga_putc('\n');pass+=ok;
+        if(!ok)break;
+    }
+    info_field("JS local CPL3: ",pass,"/11");
+}
+static int mjs_session_eval(unsigned n,const char *src,char *out,unsigned *st){
+    idt_entry_t saved[sizeof mjs_vec];
+    if(!mjs_install(saved)){mjs_session_close();return 0;}
+    int ok=mjs_run_ex(n,src,out,st);
+    mjs_restore(saved);
+    if(!ok)mjs_session_close();
+    return ok;
+}
+static int mjs_session_expect(unsigned n,const char *src,unsigned expected,const char *text){
+    char out[MJS_OUTPUT_CAP];unsigned st=0;
+    return mjs_session_eval(n,src,out,&st)&&st==expected&&str_eq_k(out,text);
+}
+static void mjs_session_test(void){
+    static const struct {unsigned n;const char *src;unsigned st;const char *out;const char *label;} t[]={
+        {13,"var a=25",1,"undefined","Iniciar contexto"},
+        {14,"var b=15; a+b",1,"40","Variables entre evaluaciones"},
+        {14,"function f(x){return x*x}; f(a)",1,"625","Funcion en contexto"},
+        {14,"f(9)",1,"81","Funcion conservada"},
+        {14,"var = ;",2,"","Error de sintaxis"},
+        {14,"a+b",1,"40","Recuperacion de sintaxis"},
+        {14,"throw new Error('prueba')",2,"","Excepcion JS"},
+        {14,"a+b",1,"40","Recuperacion de excepcion"},
+        {14,"while(true){}",3,"","Limite VM y descarte"},
+        {13,"typeof a",1,"undefined","Contexto nuevo limpio"},
+    };
+    unsigned pass=0;mjs_session_close();
+    for(unsigned i=0;i<sizeof t/sizeof t[0];i++){
+        int ok=mjs_session_expect(t[i].n,t[i].src,t[i].st,t[i].out);
+        if(i==8)ok=ok&&!mjs_session_live;
+        vga_print(ok?"[OK] ":"[ERROR] ");vga_print(t[i].label);vga_putc('\n');pass+=ok;if(!ok)break;
+    }
+    mjs_session_close();info_field("Sesion CPL3: ",pass,"/10");
+}
+static void mjs_dom_test(void){
+    static const struct {const char *src,*out,*label;} t[]={
+        {"document.getElementById('titulo').textContent","ARGOS Academic","Documento local"},
+        {"document.getElementById('noexiste')===null","true","Nodo ausente"},
+        {"document.getElementById('titulo').textContent='MiOS'","MiOS","Modificar texto"},
+        {"document.getElementById('titulo').textContent","MiOS","Estado conservado"},
+        {"document.getElementById('entrada').value='Estudio'","Estudio","Campo de texto"},
+        {"document.dispatchKey('Enter');document.getElementById('estado').textContent","Enter recibido","Evento Enter"},
+        {"typeof fetch+' '+typeof require","undefined undefined","Sin red ni archivos"}
+    };
+    char out[MJS_OUTPUT_CAP];unsigned st=0,pass=0;mjs_session_close();
+    if(mjs_session_eval(15,0,out,&st)&&st==1&&mjs_session_live){
+        for(unsigned i=0;i<sizeof t/sizeof t[0];i++){
+            int ok=mjs_session_expect(14,t[i].src,1,t[i].out);
+            vga_print(ok?"[OK] ":"[ERROR] ");vga_print(t[i].label);vga_putc('\n');pass+=ok;if(!ok)break;
+        }
+    }else vga_print("[ERROR] Inicializacion DOM.\n");
+    mjs_session_close();info_field("DOM CPL3: ",pass,"/7");
+}
+static void mjs_session_console(int dom){
+    char src[MJS_INPUT_CAP],out[MJS_OUTPUT_CAP];unsigned st=0;mjs_session_close();
+    if(!mjs_session_expect(dom?15:13,dom?0:"void 0",1,"undefined")||!mjs_session_live){vga_print("[ERROR] Inicio de sesion CPL3.\n");mjs_session_close();return;}
+    vga_print(dom?"DOM CPL3 local | documento de prueba\n:ver | :enter | :mem | :salir\n":"Sesion JavaScript CPL3. Solo codigo propio.\n:mem | :salir | max 32 evaluaciones incl. inicio.\n");
+    for(unsigned i=0;i<64&&mjs_session_live;i++){
+        vga_print("userjs> ");read_line_vga(src,sizeof src);
+        if(str_eq_k(src,":salir"))break;
+        if(str_eq_k(src,":mem")){info_field("Heap vivo: ",mjs_session_used," bytes");info_field("Evaluaciones: ",mjs_session_count,"/32");continue;}
+        const char *code=src;
+        if(dom&&str_eq_k(src,":ver"))code="document.getElementById('titulo').textContent+' | '+document.getElementById('estado').textContent";
+        else if(dom&&str_eq_k(src,":enter"))code="document.dispatchKey('Enter')";
+        if(!src[0])continue;
+        if(!mjs_session_eval(14,code,out,&st)){vga_print("[ERROR] Ejecucion interrumpida.\n");break;}
+        if(st==1){vga_print(out);vga_putc('\n');}
+        else if(st==2)vga_print("[ERROR] Sintaxis o excepcion JavaScript.\n");
+        else if(st==3)vga_print("[ERROR] Limite VM. Sesion descartada.\n");
+        else vga_print("[ERROR] Resultado demasiado largo.\n");
+        if(!mjs_session_live)vga_print("Limite de sesion o memoria; contexto descartado.\n");
+    }
+    mjs_session_close();vga_print("Sesion CPL3 cerrada. Variables descartadas.\n");
+}
+static int mjs_command(const char *line){
+    if(str_eq_k(line,"help jsusersession")){vga_print("jsusersession: variables en CPL3; jsuserdom: DOM local.\njsusersessiontest / jsuserdomtest: diagnosticos.\n32 evaluaciones, umbral suave 128 KiB; sync previo. JS web OFF.\n");return 1;}
+    if(str_eq_k(line,"jsusersession")||str_eq_k(line,"jsuserdom")){
+        if(mjs_local_ready())mjs_session_console(str_eq_k(line,"jsuserdom"));return 1;
+    }
+    if(str_eq_k(line,"jsusersessiontest")||str_eq_k(line,"jsuserdomtest")){
+        if(!mjs_local_ready())return 1;
+        vga_print("Prueba CPL3 local. Guarda con sync. Enter inicia.\n");
+        if(ex_key()==10){if(str_eq_k(line,"jsusersessiontest"))mjs_session_test();else mjs_dom_test();}return 1;
+    }
+    if(str_eq_k(line,"help jsuser")){vga_print("jsuser EXPRESION: admin, codigo propio, contexto nuevo.\njsuser: consola de evaluaciones independientes; :salir.\njsuserlocaltest: 11 pruebas. sync previo. JS web OFF.\n");return 1;}
+    if(str_eq_k(line,"jsuserlocaltest")){
+        if(!mjs_local_ready())return 1;
+        vga_print("Prueba local CPL3. Guarda con sync. Enter inicia.\n");if(ex_key()==10)mjs_local_test();return 1;
+    }
+    if(str_eq_k(line,"jsuser")){
+        if(!mjs_local_ready())return 1;
+        vga_print("JS CPL3 local. Solo codigo propio. Contexto nuevo por linea.\n:salir | max 127 bytes por linea. sync previo.\n");
+        char src[MJS_INPUT_CAP];
+        for(unsigned i=0;i<32;i++){
+            vga_print("userjs> ");read_line_vga(src,sizeof src);
+            if(str_eq_k(src,":salir"))break;
+            if(src[0]&&!mjs_local_print(src))break;
+        }
+        vga_print("Consola CPL3 cerrada. Sin variables persistentes.\n");return 1;
+    }
+    if(starts_with_k(line,"jsuser ")){
+        if(mjs_local_ready())mjs_local_print(line+7);return 1;
+    }
+    if(str_eq_k(line,"jsuserinfo")||str_eq_k(line,"help jsusertest")){
+        vga_print("JerryScript CPL3: imagen independiente, JS local experimental.\n");
+        info_field("Codigo usuario: ",mjs_code_size()/1024," KiB");
+        info_field("Datos y pila reservados: ",(sizeof mjs_data+sizeof mjs_stack)/1024," KiB");
+        info_field("Tabla adicional: ",sizeof mjs_pt/1024," KiB");
+        info_field("Ultimas pruebas: ",mjs_passed,"/13");
+        vga_print("jsusersession / jsuserdom: sesion CPL3 local experimental.\njsuser / jsuserlocaltest: admin, codigo propio. JS web OFF.\n");return 1;
+    }
+    if(str_eq_k(line,"jsusertest")){
+        if(active_uid){vga_print("Solo administrador.\n");return 1;}
+        vga_print("Prueba JerryScript CPL3. Solo codigo fijo. Guarda con sync.\nEnter: iniciar | Esc: cancelar\n");
+        if(ex_key()==10)mjs_test();else vga_print("Cancelado.\n");return 1;
+    }return 0;
+}

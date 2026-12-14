@@ -1,0 +1,83 @@
+#ifndef MIOS_JPX_RENDER_H
+#define MIOS_JPX_RENDER_H
+#include "mios_jpx_stage.h"
+#include "mios_jpx_packets.h"
+#include "mios_jpx_tier1.h"
+#include "mios_jpx_recon.h"
+#include "mios_jpx_bands.h"
+/* First layer tag tree, up to 8x8 codeblocks per subband. */
+typedef struct {unsigned w[4],h[4],off[4],depth;uint8_t low[85],val[85];} jpx_tree;
+static int jpx_tree_init(jpx_tree *t,unsigned w,unsigned h){
+ if(!w||!h||w>8||h>8)return 0;*t=(jpx_tree){0};t->w[0]=w;t->h[0]=h;
+ unsigned k=0;while(w>1||h>1){t->off[k+1]=t->off[k]+w*h;k++;w=(w+1)/2;h=(h+1)/2;t->w[k]=w;t->h[k]=h;}t->depth=k;for(k=0;k<85;k++)t->val[k]=255;return 1;
+}
+static int jpx_tree_get(jpx_tree *t,jpx_bits *b,unsigned x,unsigned y,unsigned threshold,unsigned *included){
+ unsigned low=0,v;for(int k=(int)t->depth;k>=0;k--){unsigned i=t->off[k]+(y>>k)*t->w[k]+(x>>k);if(low<t->low[i])low=t->low[i];while(low<threshold&&low<t->val[i]){if(!jpx_bits_get(b,1,&v))return 0;if(v)t->val[i]=low;else low++;}t->low[i]=low;}
+ *included=t->val[y*t->w[0]+x]<threshold;return 1;
+}
+typedef struct {unsigned w,h,x,y,orient,planes;} jpx_band_desc;
+typedef struct {unsigned w,h,x,y,orient,planes,passes,len;} jpx_block_desc;
+static int jpx_decode_packet_grid(const uint8_t *p,unsigned n,unsigned cw,unsigned ch,const jpx_band_desc *bands,unsigned nb,int *a,unsigned stride,unsigned *used){
+ jpx_bits bits={p,n,0,0,0};unsigned present,v,count=0;static jpx_block_desc blocks[192];int16_t out[1024];
+ if(!p||!n||!jpx_bits_get(&bits,1,&present))return 0;
+ for(unsigned b=0;b<nb;b++){const jpx_band_desc *d=&bands[b];unsigned nx=(d->w+cw-1)/cw,ny=(d->h+ch-1)/ch;jpx_tree inc,zp;if(!jpx_tree_init(&inc,nx,ny)||!jpx_tree_init(&zp,nx,ny))return 0;
+  for(unsigned y=0;y<ny;y++)for(unsigned x=0;x<nx;x++){
+   if(count>=192)return 0;jpx_block_desc *q=&blocks[count++];unsigned bw=d->w-x*cw,bh=d->h-y*ch;*q=(jpx_block_desc){bw<cw?bw:cw,bh<ch?bh:ch,d->x+x*cw,d->y+y*ch,d->orient,0,0,0};
+   if(!present)continue;if(!jpx_tree_get(&inc,&bits,x,y,1,&v))return 0;if(!v)continue;
+   unsigned z=0;do{if(z>d->planes||!jpx_tree_get(&zp,&bits,x,y,z+1,&v))return 0;if(!v)z++;}while(!v);
+   q->planes=d->planes-z;if(!q->planes||!jpx_pass_count(&bits,&q->passes))return 0;unsigned lb=3;do{if(!jpx_bits_get(&bits,1,&v))return 0;if(v&&++lb>24)return 0;}while(v);for(unsigned k=q->passes;k>1;k>>=1)lb++;
+   if(!jpx_bits_get(&bits,lb,&q->len)||!q->len)return 0;
+  }
+ }
+ if(!jpx_bits_align(&bits))return 0;unsigned pos=bits.pos;
+ for(unsigned k=0;k<count;k++){jpx_block_desc *q=&blocks[k];if(q->len>n-pos||!jpx_t1_band(p+pos,q->len,q->w,q->h,q->planes,q->passes,q->orient,out))return 0;pos+=q->len;
+  for(unsigned y=0;y<q->h;y++)for(unsigned x=0;x<q->w;x++)a[(q->y+y)*stride+q->x+x]=out[y*q->w+x];}
+ *used=pos;return 1;
+}
+/* Experimental Part 1 subset: raw J2K, zero origin, one tile, one layer,
+ * LRCP, zero to three decompositions, multiple codeblocks per subband, reversible 8-bit gray/RGB. */
+static int jpx_render_payload(const uint8_t *p,unsigned n,unsigned w,unsigned h,unsigned nc,uint8_t *out,unsigned cap){
+ /* Simple JP2 with enumerated color, no palette/channel remapping or alpha. */
+ if(p&&n>=12&&jpx_u32(p)==12&&jpx_u32(p+4)==0x6a502020u&&jpx_u32(p+8)==0x0d0a870au){
+  unsigned pos=12,ft=0,hd=0;int found=0;
+  while(n-pos>=8){unsigned l=jpx_u32(p+pos),typ=jpx_u32(p+pos+4);if(l<8||l>n-pos)return 0;const uint8_t *d=p+pos+8;
+   if(typ==0x66747970u){if(ft++||l<16||jpx_u32(d)!=0x6a703220u)return 0;}
+   else if(typ==0x6a703268u){if(hd++||l!=45||jpx_u32(d)!=22||jpx_u32(d+4)!=0x69686472u||jpx_u32(d+8)!=h||jpx_u32(d+12)!=w||jpx_u16(d+16)!=nc||d[18]!=7||d[19]!=7||d[20]||d[21]||jpx_u32(d+22)!=15||jpx_u32(d+26)!=0x636f6c72u||d[30]!=1||d[31]||d[32]||jpx_u32(d+33)!=(nc==1?17u:16u))return 0;}
+   else if(typ==0x6a703263u){if(ft!=1||hd!=1||l!=n-pos)return 0;p=d;n=l-8;found=1;break;}
+   else return 0;pos+=l;
+  }if(!found)return 0;
+ }
+ mios_jpx_info i; jpx_coding c;
+ if(!p||!out||!w||!h||w>128||h>128||(nc!=1&&nc!=3)||cap<w*h*nc)return 0;
+ if(!jpx_probe(p,n,&i)||i.boxed||i.w!=w||i.h!=h||i.components!=nc||i.bits!=8||!jpx_coding_probe(p,n,&c)||c.levels>3||c.layers!=1||c.progression!=0||c.transform!=1||c.quant!=0||(nc==1&&c.mct))return 0;
+ if(jpx_u16(p+6)!=0||jpx_u32(p+16)||jpx_u32(p+20)||jpx_u32(p+32)||jpx_u32(p+36)||jpx_u32(p+24)<w||jpx_u32(p+28)<h)return 0;
+ for(unsigned k=0;k<nc;k++)if(p[42+3*k]!=7||p[43+3*k]!=1||p[44+3*k]!=1)return 0;
+ unsigned ws[4],hs[4],levels=c.levels;ws[0]=w;hs[0]=h;
+ for(unsigned r=1;r<=levels;r++){if(ws[r-1]<2||hs[r-1]<2)return 0;ws[r]=(ws[r-1]+1)/2;hs[r]=(hs[r-1]+1)/2;}
+ unsigned cw=0,ch=0;
+ unsigned pos=4+jpx_u16(p+4);
+ while(pos+4<=n){unsigned m=jpx_u16(p+pos),l=jpx_u16(p+pos+2);const uint8_t *s=p+pos+4;
+  if(m==0xff90)break;
+  if(m==0xff52){if(l!=12||s[0]||s[8]||s[6]>3||s[7]>3||s[6]<2||s[7]<2)return 0;cw=1u<<(s[6]+2);ch=1u<<(s[7]+2);}
+  if(m==0xff5c){if(l!=4+3*levels||s[0]!=0x40||s[1]!=0x40)return 0;for(unsigned r=0;r<levels;r++)if(s[2+3*r]!=0x48||s[3+3*r]!=0x48||s[4+3*r]!=0x50)return 0;}
+  pos+=l+2;
+ }
+ unsigned len=c.packet_bytes;if(len>n-2)return 0;p+=n-2-len;
+ /* LRCP: LL for every component, then detail packets from coarse to fine. */
+ if(!cw||!ch)return 0;
+ static int a[3][16384];unsigned used,offset=0;
+ unsigned lw=ws[levels],lh=hs[levels];jpx_band_desc ll={lw,lh,0,0,0,9};
+ for(unsigned k=0;k<nc;k++){
+  if(offset>=len||!jpx_decode_packet_grid(p+offset,len-offset,cw,ch,&ll,1,a[k],w,&used))return 0;offset+=used;
+ }
+ for(unsigned r=levels;r>0;r--){
+  lw=ws[r];lh=hs[r];unsigned hw=ws[r-1]-lw,hh=hs[r-1]-lh;
+  jpx_band_desc bands[3]={{hw,lh,lw,0,1,10},{lw,hh,0,lh,2,10},{hw,hh,lw,lh,3,11}};
+  for(unsigned k=0;k<nc;k++){if(offset>=len||!jpx_decode_packet_grid(p+offset,len-offset,cw,ch,bands,3,a[k],w,&used))return 0;offset+=used;}
+ }
+ for(unsigned k=0;k<nc;k++)if(!jpx_inverse53_2d_extended(a[k],w,h,levels))return 0;
+ if(offset!=len)return 0;
+ for(unsigned k=0;k<w*h;k++){int r=a[0][k];if(nc==1)out[k]=jpx_sample8(r);else{int g=a[1][k],b=a[2][k];if(c.mct&&!jpx_inverse_rct(r,g,b,&r,&g,&b))return 0;out[3*k]=jpx_sample8(r);out[3*k+1]=jpx_sample8(g);out[3*k+2]=jpx_sample8(b);}}
+ return 1;
+}
+#endif
